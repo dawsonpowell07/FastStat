@@ -1,0 +1,52 @@
+meta {
+  name: Put Boxscore
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{baseUrl}}/api/v1/games/{{game1Id}}/boxscore
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "lines": [
+      {
+        "roster_entry_id": "{{roster1EntryId}}",
+        "minutes": 28.0,
+        "points": 18,
+        "fgm": 7,
+        "fga": 14,
+        "three_pm": 2,
+        "three_pa": 5,
+        "ftm": 2,
+        "fta": 2,
+        "oreb": 1,
+        "dreb": 3,
+        "assists": 5,
+        "steals": 2,
+        "blocks": 0,
+        "turnovers": 2,
+        "fouls": 2
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+}
+
+tests {
+  test("returns derived stats for submitted line", function() {
+    const jordan = res.body.find(l => l.roster_entry_id === bru.getEnvVar("roster1EntryId"));
+    expect(jordan).to.not.be.undefined;
+    expect(jordan.derived.reb).to.equal(4);
+    expect(jordan.derived.fg_pct).to.equal(0.5);
+    expect(jordan.derived.efg_pct).to.equal(0.5714);
+    expect(jordan.derived.ts_pct).to.equal(0.6048);
+  });
+}

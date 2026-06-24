@@ -1,0 +1,31 @@
+meta {
+  name: Season Leaderboard Total
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/v1/seasons/{{seasonId}}/leaderboard?stat=points&mode=total
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+}
+
+tests {
+  test("returns all 5 players", function() {
+    expect(res.body.length).to.equal(5);
+  });
+  test("sorted by total points descending", function() {
+    for (let i = 1; i < res.body.length; i++) {
+      expect(res.body[i].total).to.be.lte(res.body[i-1].total);
+    }
+  });
+  test("Jordan Smith leads in points", function() {
+    expect(res.body[0].player_name).to.equal("Jordan Smith");
+    expect(res.body[0].total).to.equal(32);
+  });
+}

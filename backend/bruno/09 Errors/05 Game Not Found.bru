@@ -1,0 +1,16 @@
+meta {
+  name: Game Not Found
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/v1/games/00000000-0000-0000-0000-000000000099/boxscore
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+  res.body.detail: isString
+}

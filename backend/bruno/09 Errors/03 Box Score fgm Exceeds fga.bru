@@ -1,0 +1,35 @@
+meta {
+  name: Box Score fgm Exceeds fga
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{baseUrl}}/api/v1/games/{{game1Id}}/boxscore
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "lines": [
+      {
+        "roster_entry_id": "{{roster1EntryId}}",
+        "points": 20,
+        "fgm": 10,
+        "fga": 5
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 422
+}
+
+tests {
+  test("error mentions fgm", function() {
+    const detail = JSON.stringify(res.body.detail);
+    expect(detail.toLowerCase()).to.contain("fgm");
+  });
+}

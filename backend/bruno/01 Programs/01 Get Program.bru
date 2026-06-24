@@ -1,0 +1,18 @@
+meta {
+  name: Get Program
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/programs/{{programId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq "{{programId}}"
+  res.body.name: isString
+  res.body.level: isString
+}

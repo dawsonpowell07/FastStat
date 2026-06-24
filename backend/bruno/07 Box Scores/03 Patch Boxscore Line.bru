@@ -1,0 +1,43 @@
+meta {
+  name: Patch Boxscore Line
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{baseUrl}}/api/v1/games/{{game1Id}}/boxscore/{{roster1EntryId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "roster_entry_id": "{{roster1EntryId}}",
+    "points": 20,
+    "fgm": 8,
+    "fga": 15,
+    "three_pm": 2,
+    "three_pa": 5,
+    "ftm": 2,
+    "fta": 2,
+    "oreb": 1,
+    "dreb": 3,
+    "assists": 5,
+    "steals": 2,
+    "blocks": 0,
+    "turnovers": 2,
+    "fouls": 2
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.points: eq 20
+  res.body.fgm: eq 8
+}
+
+tests {
+  test("derived stats updated after patch", function() {
+    expect(res.body.derived.fg_pct).to.equal(0.5333);
+  });
+}

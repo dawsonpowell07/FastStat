@@ -1,0 +1,25 @@
+meta {
+  name: Patch Game Score
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{baseUrl}}/api/v1/games/{{newGameId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "team_score": 58,
+    "opponent_score": 61
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.team_score: eq 58
+  res.body.opponent_score: eq 61
+  res.body.result: eq "L"
+}

@@ -1,0 +1,18 @@
+meta {
+  name: Get Season
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v1/seasons/{{seasonId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq "{{seasonId}}"
+  res.body.name: eq "2025-26"
+  res.body.is_active: eq true
+}

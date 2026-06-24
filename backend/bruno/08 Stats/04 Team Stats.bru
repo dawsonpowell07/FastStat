@@ -1,0 +1,28 @@
+meta {
+  name: Team Stats
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v1/teams/{{teamId}}/stats?season_id={{seasonId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.games_played: eq 2
+}
+
+tests {
+  test("team totals aggregate across all players", function() {
+    expect(res.body.totals.points).to.equal(110);
+  });
+  test("team averages are per-game", function() {
+    expect(res.body.averages.points).to.equal(55.0);
+  });
+  test("derived stats present", function() {
+    expect(res.body.derived).to.have.all.keys("reb", "fg_pct", "three_pct", "ft_pct", "efg_pct", "ts_pct");
+  });
+}

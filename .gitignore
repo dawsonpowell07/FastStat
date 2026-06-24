@@ -1,0 +1,14 @@
+*.env
+*.claude
+notes.txt
+API.md
+PRD.md
+claude.md
+FRONTEND_PLAN.md
+*.venv
+seed.py
+**/__pycache__/
+*.adk
+**/node_modules/
+**/copilot-runtime/node_modules/
+copilot-runtime/node_modules

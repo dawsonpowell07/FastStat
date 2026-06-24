@@ -1,0 +1,20 @@
+meta {
+  name: Get Game
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v1/games/{{game1Id}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq "{{game1Id}}"
+  res.body.opponent_name: eq "Riverside High"
+  res.body.result: eq "W"
+  res.body.team_score: eq 62
+  res.body.opponent_score: eq 55
+}

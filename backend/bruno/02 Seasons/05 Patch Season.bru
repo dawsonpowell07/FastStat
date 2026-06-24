@@ -1,0 +1,23 @@
+meta {
+  name: Patch Season
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{baseUrl}}/api/v1/seasons/{{seasonId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "is_active": true
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq "{{seasonId}}"
+  res.body.is_active: eq true
+}

@@ -1,0 +1,28 @@
+meta {
+  name: Box Score Negative Stat
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/api/v1/games/{{game1Id}}/boxscore
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "lines": [
+      {
+        "roster_entry_id": "{{roster1EntryId}}",
+        "points": -5,
+        "fgm": 0,
+        "fga": 0
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 422
+}

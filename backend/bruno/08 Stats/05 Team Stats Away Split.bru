@@ -1,0 +1,16 @@
+meta {
+  name: Team Stats Away Split
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/v1/teams/{{teamId}}/stats?season_id={{seasonId}}&split=away
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.games_played: eq 1
+}

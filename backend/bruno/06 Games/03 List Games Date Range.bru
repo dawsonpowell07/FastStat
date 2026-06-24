@@ -1,0 +1,24 @@
+meta {
+  name: List Games Date Range
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/games?from_date=2026-01-10&to_date=2026-01-10
+  body: none
+  auth: none
+}
+
+tests {
+  test("returns 200", function() {
+    expect(res.status).to.equal(200);
+  });
+  test("only returns games on 2026-01-10", function() {
+    res.body.forEach(g => expect(g.game_date).to.equal("2026-01-10"));
+  });
+  test("includes Riverside High game", function() {
+    const opponents = res.body.map(g => g.opponent_name);
+    expect(opponents).to.include("Riverside High");
+  });
+}

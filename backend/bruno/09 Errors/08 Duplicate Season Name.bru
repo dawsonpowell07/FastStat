@@ -1,0 +1,22 @@
+meta {
+  name: Duplicate Season Name
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/v1/seasons
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "2025-26"
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body.detail: isString
+}

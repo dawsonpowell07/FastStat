@@ -1,0 +1,30 @@
+meta {
+  name: Create Player
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/players
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "first_name": "Verify",
+    "last_name": "Player",
+    "height_inches": 73
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.first_name: eq "Verify"
+  res.body.last_name: eq "Player"
+  res.body.program_id: eq "{{programId}}"
+}
+
+script:post-response {
+  bru.setVar("newPlayerId", res.body.id);
+}

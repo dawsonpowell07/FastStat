@@ -1,0 +1,32 @@
+meta {
+  name: Add to Roster
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/roster
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "player_id": "{{newPlayerId}}",
+    "team_id": "{{teamId}}",
+    "season_id": "{{seasonId}}",
+    "jersey_number": 99,
+    "position": "SG",
+    "class_year": "SO"
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.player_id: eq "{{newPlayerId}}"
+  res.body.jersey_number: eq 99
+}
+
+script:post-response {
+  bru.setVar("newRosterEntryId", res.body.id);
+}

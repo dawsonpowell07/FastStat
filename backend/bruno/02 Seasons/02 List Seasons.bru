@@ -1,0 +1,17 @@
+meta {
+  name: List Seasons
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/seasons
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+  res.body[0].program_id: isString
+}

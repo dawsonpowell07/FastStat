@@ -1,0 +1,18 @@
+meta {
+  name: Get Team
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/teams/{{teamId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq "{{teamId}}"
+  res.body.name: eq "Varsity"
+  res.body.level: eq "varsity"
+}

@@ -1,0 +1,25 @@
+meta {
+  name: Duplicate Roster Entry
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/roster
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "player_id": "{{player1Id}}",
+    "team_id": "{{teamId}}",
+    "season_id": "{{seasonId}}",
+    "jersey_number": 1
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body.detail: isString
+}

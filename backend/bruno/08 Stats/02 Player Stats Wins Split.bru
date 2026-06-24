@@ -1,0 +1,22 @@
+meta {
+  name: Player Stats Wins Split
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/players/{{player1Id}}/stats?season_id={{seasonId}}&split=wins
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.games_played: eq 1
+}
+
+tests {
+  test("win-only stats are a subset of season totals", function() {
+    expect(res.body.totals.points).to.equal(18);
+  });
+}

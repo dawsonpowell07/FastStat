@@ -1,0 +1,23 @@
+meta {
+  name: Patch Team
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/api/v1/teams/{{teamId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Varsity"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq "{{teamId}}"
+  res.body.name: eq "Varsity"
+}

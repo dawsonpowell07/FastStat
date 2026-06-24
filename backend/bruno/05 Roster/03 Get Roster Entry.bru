@@ -1,0 +1,19 @@
+meta {
+  name: Get Roster Entry
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/roster/{{roster1EntryId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq "{{roster1EntryId}}"
+  res.body.player_id: eq "{{player1Id}}"
+  res.body.jersey_number: eq 1
+  res.body.position: eq "PG"
+}

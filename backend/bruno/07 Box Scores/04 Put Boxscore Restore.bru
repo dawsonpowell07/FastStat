@@ -1,0 +1,48 @@
+meta {
+  name: Put Boxscore Restore
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/api/v1/games/{{game1Id}}/boxscore
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "lines": [
+      {
+        "roster_entry_id": "{{roster1EntryId}}",
+        "minutes": 28.0,
+        "points": 18,
+        "fgm": 7,
+        "fga": 14,
+        "three_pm": 2,
+        "three_pa": 5,
+        "ftm": 2,
+        "fta": 2,
+        "oreb": 1,
+        "dreb": 3,
+        "assists": 5,
+        "steals": 2,
+        "blocks": 0,
+        "turnovers": 2,
+        "fouls": 2
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("upsert idempotent - same line restores to original values", function() {
+    const jordan = res.body.find(l => l.roster_entry_id === bru.getEnvVar("roster1EntryId"));
+    expect(jordan.points).to.equal(18);
+    expect(jordan.fgm).to.equal(7);
+  });
+}

@@ -1,0 +1,20 @@
+meta {
+  name: List Seasons Active Filter
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/seasons?is_active=true
+  body: none
+  auth: none
+}
+
+tests {
+  test("returns 200", function() {
+    expect(res.status).to.equal(200);
+  });
+  test("all returned seasons are active", function() {
+    res.body.forEach(s => expect(s.is_active).to.equal(true));
+  });
+}

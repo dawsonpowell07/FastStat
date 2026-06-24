@@ -1,0 +1,31 @@
+meta {
+  name: Season Games
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/api/v1/seasons/{{seasonId}}/games
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+}
+
+tests {
+  test("returns both seed games", function() {
+    expect(res.body.length).to.be.gte(2);
+  });
+  test("ordered by date ascending", function() {
+    for (let i = 1; i < res.body.length; i++) {
+      expect(res.body[i].game_date >= res.body[i-1].game_date).to.be.true;
+    }
+  });
+  test("first game is Riverside High win", function() {
+    expect(res.body[0].opponent_name).to.equal("Riverside High");
+    expect(res.body[0].result).to.equal("W");
+  });
+}

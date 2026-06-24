@@ -1,0 +1,16 @@
+meta {
+  name: Player Stats Home Split
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/players/{{player1Id}}/stats?season_id={{seasonId}}&split=home
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.games_played: eq 1
+}

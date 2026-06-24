@@ -1,0 +1,16 @@
+meta {
+  name: Invalid Leaderboard Stat
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/v1/seasons/{{seasonId}}/leaderboard?stat=invalid_stat
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 422
+  res.body.detail: isString
+}

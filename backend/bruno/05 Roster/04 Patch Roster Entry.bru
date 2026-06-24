@@ -1,0 +1,24 @@
+meta {
+  name: Patch Roster Entry
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/api/v1/roster/{{newRosterEntryId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "jersey_number": 88,
+    "class_year": "SR"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.jersey_number: eq 88
+  res.body.class_year: eq "SR"
+}

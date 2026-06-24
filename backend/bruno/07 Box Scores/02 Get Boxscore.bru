@@ -1,0 +1,38 @@
+meta {
+  name: Get Boxscore
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/games/{{game1Id}}/boxscore
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+}
+
+tests {
+  test("returns 5 player lines", function() {
+    expect(res.body.length).to.equal(5);
+  });
+  test("every line has a derived object", function() {
+    res.body.forEach(line => {
+      expect(line.derived).to.be.an("object");
+      expect(line.derived).to.have.all.keys("reb", "fg_pct", "three_pct", "ft_pct", "efg_pct", "ts_pct");
+    });
+  });
+  test("reb = oreb + dreb for each line", function() {
+    res.body.forEach(line => {
+      expect(line.derived.reb).to.equal(line.oreb + line.dreb);
+    });
+  });
+  test("fg_pct is null when fga is 0", function() {
+    res.body.filter(l => l.fga === 0).forEach(l => {
+      expect(l.derived.fg_pct).to.be.null;
+    });
+  });
+}

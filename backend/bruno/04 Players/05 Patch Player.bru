@@ -1,0 +1,23 @@
+meta {
+  name: Patch Player
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{baseUrl}}/api/v1/players/{{newPlayerId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "notes": "verification test player"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq "{{newPlayerId}}"
+  res.body.notes: eq "verification test player"
+}

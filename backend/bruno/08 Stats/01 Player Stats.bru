@@ -1,0 +1,35 @@
+meta {
+  name: Player Stats
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/players/{{player1Id}}/stats?season_id={{seasonId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.games_played: eq 2
+}
+
+tests {
+  test("has totals, averages, derived keys", function() {
+    expect(res.body).to.have.all.keys("games_played", "totals", "averages", "derived");
+  });
+  test("totals are sums not per-game values", function() {
+    expect(res.body.totals.points).to.be.gte(res.body.averages.points);
+  });
+  test("averages = totals / games_played", function() {
+    const gp = res.body.games_played;
+    const expectedAvg = +(res.body.totals.points / gp).toFixed(2);
+    expect(res.body.averages.points).to.equal(expectedAvg);
+  });
+  test("derived fg_pct uses summed totals", function() {
+    const { fgm, fga } = res.body.totals;
+    const expected = +(fgm / fga).toFixed(4);
+    expect(res.body.derived.fg_pct).to.equal(expected);
+  });
+}

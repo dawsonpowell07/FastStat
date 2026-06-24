@@ -1,0 +1,22 @@
+meta {
+  name: List Roster
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/roster?team_id={{teamId}}&season_id={{seasonId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+}
+
+tests {
+  test("returns at least 5 roster entries for seed team", function() {
+    expect(res.body.length).to.be.gte(5);
+  });
+}

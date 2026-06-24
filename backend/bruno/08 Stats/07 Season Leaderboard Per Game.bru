@@ -1,0 +1,30 @@
+meta {
+  name: Season Leaderboard Per Game
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/v1/seasons/{{seasonId}}/leaderboard?stat=points&mode=per_game
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+}
+
+tests {
+  test("sorted by per_game descending", function() {
+    for (let i = 1; i < res.body.length; i++) {
+      expect(res.body[i].per_game).to.be.lte(res.body[i-1].per_game);
+    }
+  });
+  test("per_game = total / games_played", function() {
+    res.body.forEach(entry => {
+      const expected = +(entry.total / entry.games_played).toFixed(2);
+      expect(entry.per_game).to.equal(expected);
+    });
+  });
+}

@@ -1,0 +1,30 @@
+meta {
+  name: Create Season
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/seasons
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "verify-season",
+    "is_active": false
+  }
+}
+
+tests {
+  test("status is 201 or 409 (unique constraint)", function() {
+    expect([201, 409]).to.include(res.status);
+  });
+  test("created season has correct name", function() {
+    if (res.status === 201) {
+      expect(res.body.name).to.equal("verify-season");
+      bru.setVar("newSeasonId", res.body.id);
+    }
+  });
+}
